@@ -1,0 +1,26 @@
+# Python environments and generated files
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Test, lint, and notebook caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Experiment outputs
+resultados/
+
+# Large local Python distribution installers
+Miniconda3-*.sh
+Anaconda3-*.sh
+
+# Operating-system files
+.DS_Store
+Thumbs.db
