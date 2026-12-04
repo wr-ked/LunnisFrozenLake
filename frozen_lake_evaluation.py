@@ -44,7 +44,7 @@ def make_frozen_lake(
     desc: Sequence[str] | None = None,
     is_slippery: bool = True,
     reward_schedule: tuple[float, float, float] = (1.0, 0.0, 0.0),
-    max_episode_steps: int | None = 100,
+    max_episode_steps: int | None = 1000,
     render_mode: str | None = None,
 ) -> gym.Env:
     """Create the assignment's discrete Frozen Lake environment.
