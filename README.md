@@ -15,8 +15,9 @@ python -m pytest
 Abre [`evaluacion_frozen_lake.ipynb`](./evaluacion_frozen_lake.ipynb) para un
 ejemplo directo: edita las celdas de politica y algoritmo, entrena, compara
 metricas y reproduce como animacion un episodio exitoso del agente aprendido.
-El cuaderno incluye Q-learning y epsilon-greedy como ejemplo que se puede
-ejecutar antes de sustituirlo por los metodos del grupo.
+Desde la configuracion del cuaderno se puede seleccionar Q-learning, SARSA o
+Monte Carlo, y las politicas aleatoria, voraz, epsilon-voraz o Softmax. Las
+combinaciones usan el mismo ejecutor para facilitar comparaciones.
 
 ## Interfaz para conectar un agente
 

@@ -51,7 +51,12 @@ def test_training_records_transitions_and_next_action_for_updates():
     assert ended_episodes == [1, 2, 3, 4, 5]
     assert result.episodes[0]["seed"] == 21
     assert result.episodes[-1]["seed"] == 25
-    assert all(row["next_action"] is None for row in result.transitions if row["terminated"] or row["truncated"])
+    assert all(row["next_action"] is None for row in result.transitions if row["terminated"])
+    assert all(
+        row["next_action"] is not None
+        for row in result.transitions
+        if row["truncated"] and not row["terminated"]
+    )
     assert all(row["alpha"] == 0.1 for row in result.episodes)
     assert all(1 <= row["length"] <= 8 for row in result.episodes)
 

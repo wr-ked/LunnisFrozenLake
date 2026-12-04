@@ -128,10 +128,9 @@ def run_episodes(
 
             next_state, reward, terminated, truncated, _ = env.step(action)
             step += 1
-            episode_done = bool(terminated or truncated)
             next_action = (
                 None
-                if episode_done
+                if terminated
                 else action_selector(int(next_state), episode, training)
             )
             transition = Transition(
@@ -150,7 +149,7 @@ def run_episodes(
 
             if training and update is not None:
                 update(transition)
-            if episode_done:
+            if terminated or truncated:
                 break
 
             state = next_state
